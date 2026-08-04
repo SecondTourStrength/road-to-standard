@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to Standard — 90-Day MEPS Prep | Second Tour Strength</title>
+<meta name="description" content="Told you're over the Air Force weight standard? Road to Standard is a 90-day MEPS prep program built by a USAF veteran coach. Hit your standard the right way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:    #0A0A0A;
+    --smoke:    #141414;
+    --panel:    #1A1A1A;
+    --panel2:   #222222;
+    --line:     #2C2C2C;
+    --line2:    #383838;
+    --white:    #FFFFFF;
+    --off:      #CCCCCC;
+    --muted:    #888888;
+    --brass:    #B8922A;
+    --brass-lt: #D4A843;
+    --brass-dk: #8C6E1F;
+    --display:  'Bebas Neue', Impact, sans-serif;
+    --body:     'Montserrat', Arial, Helvetica, sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width:100% }
+  a { color:inherit }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 24px }
+
+  /* ── TYPE ── */
+  h1,h2,h3 { font-family: var(--display); text-transform:uppercase; line-height:.95; letter-spacing:.02em }
+  h2 { font-size: clamp(36px,5.5vw,56px); margin-bottom:20px }
+
+  /* ── EYEBROW ── */
+  .eyebrow {
+    font-family: var(--body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before { content:""; width:28px; height:1px; background:var(--brass) }
+
+  /* ── LEAD / COPY ── */
+  .lead { font-size:19px; color:var(--off); line-height:1.7 }
+  .lead strong, .copy strong { color:var(--white) }
+  .copy p { margin-bottom:16px }
+  .copy p:last-child { margin-bottom:0 }
+
+  /* ── SECTIONS ── */
+  section { padding:88px 0; border-top:1px solid var(--line) }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 32px;
+    border: 1px solid var(--brass);
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-solid { background:var(--brass); color:var(--black) }
+  .btn-solid:hover { transform:translateY(-2px); background:var(--brass-lt) }
+  .btn-ghost { color:var(--white) }
+  .btn-ghost:hover { background:rgba(184,146,42,.12) }
+  .btn:focus-visible { outline:2px solid var(--brass-lt); outline-offset:3px }
+
+  /* ── BRASS TAPE divider ── */
+  .tape {
+    height:10px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--brass) 0 12px,
+      var(--black) 12px 24px
+    );
+    border-top:1px solid var(--brass-dk);
+    border-bottom:1px solid var(--brass-dk);
+    opacity:.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top:0; z-index:50;
+    background: rgba(10,10,10,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display:flex; align-items:center; justify-content:space-between; height:64px }
+  .brand {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .brand span { color:var(--brass) }
+  .bar a.nav-cta {
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    border: 1px solid var(--line2);
+    padding: 9px 18px;
+    transition: border-color .15s, color .15s;
+  }
+  .bar a.nav-cta:hover { border-color:var(--brass); color:var(--brass) }
+
+  /* ── HERO ── */
+  .hero { padding:110px 0 90px; border-top:none; position:relative; overflow:hidden }
+  .hero::after {
+    content:"90";
+    position:absolute; right:-20px; bottom:-80px;
+    font-family:var(--display);
+    font-size:380px;
+    color:rgba(184,146,42,.04);
+    pointer-events:none;
+    line-height:1;
+    letter-spacing:-.02em;
+  }
+  .hero h1 { font-size:clamp(56px,10vw,118px) }
+  .hero h1 em { color:var(--brass); font-style:normal }
+  .hero .lead { max-width:640px; margin:28px 0 38px }
+  .hero-ctas { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px }
+
+  /* mission plate */
+  .plate {
+    border:1px solid var(--line2);
+    border-left: 3px solid var(--brass);
+    background:var(--panel);
+    max-width:640px;
+    padding:18px 22px;
+    font-family:var(--body);
+    font-size:13px;
+    color:var(--muted);
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:6px 20px;
+  }
+  .plate b { color:var(--white); font-weight:600 }
+
+  /* reveal animation */
+  .reveal { opacity:0; transform:translateY(14px); animation:rise .55s ease forwards }
+  .reveal.d1{animation-delay:.08s}.reveal.d2{animation-delay:.16s}.reveal.d3{animation-delay:.24s}
+  @keyframes rise { to { opacity:1; transform:none } }
+  @media (prefers-reduced-motion:reduce) {
+    .reveal { opacity:1; transform:none; animation:none }
+    html { scroll-behavior:auto }
+    .btn:hover { transform:none }
+  }
+
+  /* ── PAIN ── */
+  .pain-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:44px;
+  }
+  .pain-grid article { background:var(--panel); padding:30px 28px }
+  .pain-num {
+    font-family:var(--display);
+    font-size:52px;
+    color:var(--brass);
+    opacity:.25;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .pain-grid h3 { font-size:22px; margin-bottom:10px; font-family:var(--display) }
+  .pain-grid p { color:var(--muted); font-size:16px }
+
+  /* ── STANDARD CHECK ── */
+  .check { background:var(--smoke) }
+  .check-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:start }
+
+  .console {
+    border:1px solid var(--line2);
+    border-top:3px solid var(--brass);
+    background:var(--panel);
+    padding:30px;
+  }
+  .console .tag {
+    font-family:var(--body);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+    margin-bottom:22px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .console .tag span.hi { color:var(--brass) }
+  .console label {
+    display:block;
+    font-family:var(--body);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:18px 0 8px;
+  }
+  .console select, .console input {
+    width:100%;
+    background:var(--black);
+    border:1px solid var(--line2);
+    color:var(--white);
+    font-family:var(--body);
+    font-size:16px;
+    font-weight:500;
+    padding:12px 14px;
+    appearance:none;
+    border-radius:0;
+  }
+  .console select {
+    background-image:
+      linear-gradient(45deg,transparent 50%,var(--muted) 50%),
+      linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 55%, calc(100% - 14px) 55%;
+    background-size:6px 6px;
+    background-repeat:no-repeat;
+  }
+  .console select:focus, .console input:focus {
+    outline:1px solid var(--brass);
+    border-color:var(--brass);
+  }
+  .readout { margin-top:26px; border-top:1px solid var(--line); padding-top:20px }
+  .readout .row {
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:500;
+    color:var(--muted);
+    padding:5px 0;
+    letter-spacing:.04em;
+  }
+  .readout .row b { color:var(--white); font-weight:600 }
+  .verdict {
+    margin-top:16px;
+    padding:16px 18px;
+    border:1px solid var(--line2);
+    font-size:15px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .verdict.over { border-color:var(--brass); color:var(--white) }
+  .verdict.over .big {
+    font-family:var(--display);
+    font-size:44px;
+    color:var(--brass);
+    display:block;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .verdict.go { border-color:#4C8C5C; color:var(--white) }
+  .footnote { font-size:12px; color:var(--muted); margin-top:14px; font-style:italic }
+
+  /* ── STORY ── */
+  .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:start }
+  .pull {
+    border-left:3px solid var(--brass);
+    padding:6px 0 6px 20px;
+    font-family:var(--display);
+    font-size:28px;
+    text-transform:uppercase;
+    line-height:1.1;
+    margin:16px 0 20px;
+    color:var(--off);
+  }
+  .creds { margin-top:28px; display:flex; flex-wrap:wrap; gap:8px }
+  .creds span {
+    font-family:var(--body);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    border:1px solid var(--line2);
+    color:var(--muted);
+    padding:6px 12px;
+  }
+
+  /* ── HOW ── */
+  .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:44px }
+  .how-grid article { background:var(--panel); padding:30px 28px }
+  .how-k {
+    font-family:var(--body);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .how-k::after { content:""; flex:1; height:1px; background:var(--line2) }
+  .how-grid h3 { font-size:28px; margin-bottom:12px }
+  .how-grid p { color:var(--muted); font-size:16px }
+
+  /* ── PRICING ── */
+  .tiers { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px }
+  .tier {
+    border:1px solid var(--line2);
+    background:var(--panel);
+    padding:36px 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .tier.featured {
+    border-color:var(--brass);
+    position:relative;
+  }
+  .tier.featured::before {
+    content:"MOST CANDIDATES CHOOSE THIS";
+    position:absolute;
+    top:-11px; left:24px;
+    background:var(--brass);
+    color:var(--black);
+    font-family:var(--body);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:4px 10px;
+  }
+  .tier h3 { font-size:32px; margin-bottom:8px }
+  .price {
+    font-family:var(--display);
+    font-size:56px;
+    color:var(--white);
+    line-height:1;
+  }
+  .price small {
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .terms { font-size:13px; font-weight:500; color:var(--muted); margin:10px 0 24px; letter-spacing:.02em }
+  .tier ul { list-style:none; margin:0 0 28px; flex:1 }
+  .tier li {
+    padding:10px 0 10px 26px;
+    border-top:1px solid var(--line);
+    font-size:15.5px;
+    color:var(--muted);
+    position:relative;
+  }
+  .tier li::before { content:"▸"; position:absolute; left:4px; color:var(--brass) }
+  .tier li b { color:var(--white); font-weight:600 }
+  .tier .btn { text-align:center }
+  .closer { margin-top:40px; max-width:760px; font-size:18px; color:var(--muted) }
+  .closer strong { color:var(--white) }
+
+  /* ── FAQ ── */
+  details {
+    border:1px solid var(--line2);
+    background:var(--panel);
+    margin-bottom:10px;
+  }
+  summary {
+    cursor:pointer;
+    list-style:none;
+    padding:20px 24px;
+    font-family:var(--display);
+    font-size:22px;
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    letter-spacing:.02em;
+  }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:"+"; font-family:var(--body); color:var(--brass); font-size:22px; font-weight:700; line-height:1 }
+  details[open] summary::after { content:"–" }
+  details[open] { border-color:var(--brass) }
+  details .a { padding:0 24px 20px; color:var(--muted); font-size:16px }
+  details .a p { margin-bottom:12px }
+  details .a p:last-child { margin-bottom:0 }
+
+  /* ── FINAL CTA ── */
+  .final { text-align:center; padding:110px 0; border-top:1px solid var(--line) }
+  .final h2 { font-size:clamp(42px,7vw,80px) }
+  .final .lead { max-width:580px; margin:20px auto 40px }
+  .text-line { margin-top:28px; font-size:14px; font-weight:500; color:var(--muted) }
+  .text-line b { color:var(--white) }
+
+  /* ── FOOTER ── */
+  footer { border-top:1px solid var(--line); padding:32px 0 }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap }
+  footer span { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:.04em }
+  footer .brass { color:var(--brass) }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:860px) {
+    section { padding:64px 0 }
+    .pain-grid, .how-grid, .tiers, .check-grid, .story-grid { grid-template-columns:1fr }
+    .hero { padding:72px 0 60px }
+    .hero::after { font-size:200px }
+    .tier.featured { margin-top:10px }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Second Tour <span>Strength</span></a>
+    <a class="nav-cta" href="#enroll">Start Intake Form</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Road to Standard · Air Force Edition</p>
+      <h1 class="reveal d1">"You're over<br>the <em>standard.</em>"</h1>
+      <p class="lead reveal d2">
+        That's what the recruiter told you — and right now, a number on a scale is the only thing between you and your enlistment contract.
+        <strong>Road to Standard is the 90-day plan that removes it.</strong>
+        Built by a USAF veteran who was 35 lbs over before he shipped.
+      </p>
+      <div class="hero-ctas reveal d3">
+        <a class="btn btn-solid" href="#check">Check Your Standard</a>
+        <a class="btn btn-ghost" href="#pricing">See the Program</a>
+      </div>
+      <div class="plate reveal d3">
+        <span>PROGRAM</span><b>Road to Standard · MEPS Prep · 90 Days</b>
+        <span>COACH</span><b>Zac Barber — USAF Veteran · B.A. Kinesiology · NASM-CPT · USAW L1</b>
+        <span>MISSION</span><b>Get you to the AF height/weight standard. Ready for MEPS. Ready for basic.</b>
+      </div>
+    </div>
+  </section>
+
+  <div class="tape" role="presentation"></div>
+
+  <!-- ── PAIN ── -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">The Cost of Waiting</p>
+      <h2>The dream doesn't die<br>all at once. It dies by delay.</h2>
+      <p class="lead" style="max-width:700px">You didn't fail a test. You're not unqualified. But every week you stay over standard, the clock is working against you.</p>
+      <div class="pain-grid">
+        <article>
+          <div class="pain-num">01</div>
+          <h3>Ship dates slip</h3>
+          <p>The job you want has limited slots. While you're getting around to it, candidates already at standard are signing contracts for those seats.</p>
+        </article>
+        <article>
+          <div class="pain-num">02</div>
+          <h3>Recruiters move on</h3>
+          <p>Recruiters work with candidates who are ready to process. Show up with a plan and a timeline — and you become the candidate worth their time.</p>
+        </article>
+        <article>
+          <div class="pain-num">03</div>
+          <h3>Crash diets backfire</h3>
+          <p>Sweat suits, skipped meals, water cuts — the wing-it route can get you to the scale depleted and to basic unprepared. There's a right way to do this.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STANDARD CHECK ── -->
+  <section class="check" id="check">
+    <div class="wrap check-grid">
+      <div>
+        <p class="eyebrow">Standard Check</p>
+        <h2>How far are you from your contract?</h2>
+        <div class="copy">
+          <p class="lead">Enter your height and current weight. You'll see your maximum allowed weight, exactly how many pounds stand between you and MEPS processing — and how fast a structured 90-day plan closes that gap.</p>
+          <p class="lead" style="margin-top:16px">Knowing the number is step one. Having a plan is the whole difference.</p>
+        </div>
+      </div>
+      <div class="console" aria-live="polite">
+        <div class="tag">
+          <span>AF HT/WT SCREEN</span>
+          <span class="hi">RTS-90</span>
+        </div>
+        <label for="height">Height</label>
+        <select id="height"></select>
+        <label for="weight">Current weight (lbs)</label>
+        <input id="weight" type="number" inputmode="numeric" min="80" max="450" placeholder="e.g. 205">
+        <div class="readout">
+          <div class="row"><span>Max weight for your height</span><b id="maxOut">—</b></div>
+          <div class="row"><span>Your weight</span><b id="youOut">—</b></div>
+        </div>
+        <div class="verdict" id="verdict">Select your height and enter your weight to run the check.</div>
+        <p class="footnote">Reference: AFRS height/weight screening table, confirmed current July 2026. Confirm exact figures with your recruiter — this check is informational, not an official determination.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STORY ── -->
+  <section>
+    <div class="wrap story-grid">
+      <div>
+        <p class="eyebrow">Your Coach</p>
+        <h2>I was 35 pounds over.<br>I know exactly how this feels.</h2>
+        <p class="pull">I made weight the wrong way — so you don't have to.</p>
+      </div>
+      <div class="copy">
+        <p>My name is <strong>Zac Barber</strong>. I'm a United States Air Force veteran, a husband, a father, and a strength and conditioning coach with a B.A. in Kinesiology.</p>
+        <p>Before I enlisted, I was 35 pounds over where I needed to be. I wanted it badly enough to lose it in six weeks — but I did it the <em>wrong</em> way. No structure. No real nutrition plan. Nothing sustainable. I made weight, then showed up to basic undertrained and paid for it every single day.</p>
+        <p>I built Road to Standard so that's not your story. Structure, a nutrition framework, and accountability — so you walk into MEPS ready, and ship to basic <strong>starting ahead</strong>, not from zero.</p>
+        <div class="creds">
+          <span>USAF Veteran</span>
+          <span>B.A. Kinesiology</span>
+          <span>NASM-CPT</span>
+          <span>USAW Level 1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How It Works</p>
+      <h2>No gimmicks. No starvation.<br>No guessing.</h2>
+      <p class="lead" style="max-width:700px">Ninety days built around the two things that actually move the scale — nutrition and consistent movement — so you don't just arrive at MEPS lighter. You arrive stronger.</p>
+      <div class="how-grid">
+        <article>
+          <p class="how-k">Pathway</p>
+          <h3>Your Pathway</h3>
+          <p>Placed into one of three pathways based on how far you are from standard. As the weight comes off, your pathway updates automatically — you're never running a plan built for the person you used to be.</p>
+        </article>
+        <article>
+          <p class="how-k">Nutrition</p>
+          <h3>Your Nutrition</h3>
+          <p>A personal calorie target, macro targets, and a grocery list with serving sizes. Shop the list. Hit your number. Repeat. No meal-planning homework. No decision fatigue.</p>
+        </article>
+        <article>
+          <p class="how-k">Training</p>
+          <h3>Your Training</h3>
+          <p>Training volume matched to your pathway — built to accelerate your deficit and develop the conditioning basic training will demand of you from day one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Enrollment Options</p>
+      <h2>Same program.<br>Two levels of firepower.</h2>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Tier 1 — Self-Guided</h3>
+          <p class="price">$50<small>/month</small></p>
+          <p class="terms">90-day minimum commitment · $150 total minimum</p>
+          <ul>
+            <li>Full <b>90-day Road to Standard program</b> and pathway system</li>
+            <li>Personal <b>calorie &amp; macro targets</b></li>
+            <li>Grocery list with serving size macros</li>
+            <li>Automatic pathway progression as you lose weight</li>
+            <li>Run it completely on your own timeline</li>
+          </ul>
+          <a class="btn btn-ghost" href="#enroll">Enroll Self-Guided</a>
+        </div>
+        <div class="tier featured">
+          <h3>Tier 2 — Fully Coached</h3>
+          <p class="price">$500<small>/month</small></p>
+          <p class="terms">90-day minimum · $1,500 total — or $1,350 upfront (save $150)</p>
+          <ul>
+            <li><b>Everything in Tier 1</b>, plus direct access to Zac</li>
+            <li><b>Weekly check-ins</b> — you're never guessing alone</li>
+            <li>Program adjustments based on your <b>real progress</b></li>
+            <li>Your nutrition and training <b>actively managed</b> week to week</li>
+            <li>A coach who's already made this exact walk</li>
+          </ul>
+          <a class="btn btn-solid" href="#enroll">Enroll Fully Coached</a>
+        </div>
+      </div>
+      <p class="closer">
+        <strong>Ninety days from now, you're standing on a scale at MEPS either way.</strong>
+        The only question is whether you spent those 90 days guessing — or being coached by someone who's already been where you're standing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section>
+    <div class="wrap" style="max-width:820px">
+      <p class="eyebrow">Straight Answers</p>
+      <h2>Read this before you enroll.</h2>
+      <details>
+        <summary>Does this guarantee I pass MEPS?</summary>
+        <div class="a">
+          <p>No — and be suspicious of anyone who says otherwise. MEPS involves medical evaluations, background checks, and other requirements entirely outside this program's scope. Road to Standard does one thing and does it well: gets you to your Air Force height/weight standard so you can proceed to processing.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if I hit standard before 90 days?</summary>
+        <div class="a">
+          <p>That's the goal. When you sign your contract early, you choose: continue MEPS Prep through the rest of your commitment, or apply your remaining time as a credit toward the follow-on DEPpers program that preps you for basic. No cash refunds are issued for early completion — this policy is agreed to at enrollment.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What happens after I sign my contract?</summary>
+        <div class="a">
+          <p>You become a DEPper — Delayed Entry Program, waiting on your ship date. That gap can be weeks or months, and it separates the recruits who survive basic from the ones who own it. When you sign, we'll have a conversation about what's next.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if I'm under the minimum weight?</summary>
+        <div class="a">
+          <p>The Air Force enforces a minimum weight standard too. It's less common, but candidates under the minimum for their height are also disqualified from processing. Text me directly — we'll talk through whether the program fits your situation.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do I need a gym?</summary>
+        <div class="a">
+          <p>No. The training program is built around running and bodyweight work — no equipment required. If you have gym access, that's a bonus you can put to use, but it's never a requirement.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="tape" role="presentation"></div>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final" id="enroll">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center">Next Step</p>
+      <h2>Your recruiter told you<br>the standard.<br>I'll get you to it.</h2>
+      <p class="lead">Every day over standard is a day you're not in uniform. Fill out the intake form and we'll get you on a pathway this week.</p>
+      <a class="btn btn-solid" href="#" id="intakeBtn">Start the Intake Form</a>
+      <p class="text-line">Questions first? Text Zac directly: <b>[your number here]</b></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Second Tour Strength · Road to Standard · Air Force Edition</span>
+    <span class="brass">Zac Barber · USAF Veteran · NASM-CPT · USAW L1 · B.A. Kinesiology · @theslinkyjones</span>
+  </div>
+</footer>
+
+<script>
+/* AF HEIGHT/WEIGHT TABLE — AFRS SOP, confirmed July 2026 */
+var HW_TABLE = [
+  {h:58,max:131},{h:59,max:136},{h:60,max:141},{h:61,max:145},
+  {h:62,max:150},{h:63,max:155},{h:64,max:160},{h:65,max:165},
+  {h:66,max:170},{h:67,max:175},{h:68,max:180},{h:69,max:186},
+  {h:70,max:191},{h:71,max:197},{h:72,max:202},{h:73,max:208},
+  {h:74,max:214},{h:75,max:220},{h:76,max:225},{h:77,max:231},
+  {h:78,max:237},{h:79,max:244},{h:80,max:250}
+];
+
+var sel     = document.getElementById('height');
+var wIn     = document.getElementById('weight');
+var maxOut  = document.getElementById('maxOut');
+var youOut  = document.getElementById('youOut');
+var verdict = document.getElementById('verdict');
+
+/* build height options */
+var opt0 = document.createElement('option');
+opt0.value = ''; opt0.textContent = 'Select height';
+sel.appendChild(opt0);
+HW_TABLE.forEach(function(row){
+  var ft = Math.floor(row.h/12), inch = row.h % 12;
+  var o = document.createElement('option');
+  o.value = row.h;
+  o.textContent = ft + "'" + inch + '" (' + row.h + ' in)';
+  sel.appendChild(o);
+});
+
+function run(){
+  var h   = parseInt(sel.value, 10);
+  var w   = parseFloat(wIn.value);
+  var row = HW_TABLE.find(function(r){ return r.h === h; });
+
+  maxOut.textContent = row ? row.max + ' lbs' : '—';
+  youOut.textContent = (!isNaN(w) && w > 0) ? w + ' lbs' : '—';
+  verdict.className  = 'verdict';
+
+  if (!row || isNaN(w) || w <= 0) {
+    verdict.textContent = 'Select your height and enter your weight to run the check.';
+    return;
+  }
+
+  var diff = w - row.max;
+  if (diff > 0) {
+    var weeks = Math.ceil(diff / 2);
+    verdict.classList.add('over');
+    verdict.innerHTML =
+      '<span class="big">' + diff + ' lbs to standard</span>' +
+      'At a structured rate of ~2 lbs/week, that\'s roughly <b>' + weeks +
+      ' week' + (weeks === 1 ? '' : 's') + '</b> of focused work' +
+      (weeks <= 13
+        ? ' — inside the 90-day window. This is exactly what Road to Standard was built for.'
+        : '. Bigger gap, same system — we start now and build your pathway around it.') +
+      '<br><br><a class="btn btn-solid" href="#enroll" style="font-size:16px;padding:11px 24px">Close the Gap — Enroll</a>';
+  } else {
+    verdict.classList.add('go');
+    verdict.innerHTML =
+      '<b>You\'re at or under standard.</b> The mission now is arriving at basic strong — not just having made weight. The window between signing and shipping is where recruits separate themselves. Ask about the DEPpers program.';
+  }
+}
+
+sel.addEventListener('change', run);
+wIn.addEventListener('input', run);
+</script>
+</body>
+</html>
